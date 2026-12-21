@@ -2,6 +2,7 @@ const express=require('express'),http=require('http'),path=require('path'),{Serv
 require('./public/map.js');const M=globalThis.MAP;
 const app=express(),srv=http.createServer(app),io=new Server(srv),rooms={};
 app.use(express.static(path.join(__dirname,'public')));
+app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use('/three',express.static(path.join(__dirname,'node_modules/three')));
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),rnd=a=>a[Math.random()*a.length|0],num=v=>Number.isFinite(v)?v:0;
 const clean=(s,n)=>String(s||'').replace(/[<>&]/g,'').slice(0,n);
