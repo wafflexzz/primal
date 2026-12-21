@@ -1,1 +1,10 @@
-
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#07110f;color:#e8f1d8;font:15px system-ui,sans-serif;touch-action:none;user-select:none}
+canvas{display:block}[hidden]{display:none!important}
+.panel{position:fixed;left:0;top:0;bottom:0;width:min(360px,60vw);padding:16px 20px;overflow:auto;background:#0d1d19ee;border-right:3px solid #e0a92e;touch-action:pan-y}
+h1{font:900 52px/1 Impact,sans-serif;letter-spacing:4px;margin:0;color:#e0a92e}
+button,input,select{font:inherit;padding:9px;margin:4px 0;border-radius:4px;border:1px solid #4b6a58;background:#152c25;color:inherit}
+.panel>button,.panel>input{display:block;width:100%}.row{display:flex;gap:6px}.row input{width:90px}
+#goals{position:fixed;top:8px;left:10px;white-space:pre-line;text-shadow:0 1px 3px #000}#names{position:fixed;top:8px;right:90px;text-align:right;white-space:pre-line}
+#toast{position:fixed;top:30%;width:100%;text-align:center;font-weight:700;pointer-events:none}
+#pause{position:fixed;top:6px;right:8px}#use{position:fixed;bottom:12px;left:calc(50% - 55px);width:110px}
+#rotate{display:none;position:fixed;inset:0;background:#07110f;place-content:center;z-index:9}@media(orientation:portrait){#rotate{display:grid}}
