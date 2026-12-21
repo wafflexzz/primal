@@ -1,6 +1,7 @@
 const express=require('express'),http=require('http'),path=require('path'),{Server}=require('socket.io');
 require('./public/map.js');const M=globalThis.MAP;
 const app=express(),srv=http.createServer(app),io=new Server(srv),rooms={};
+console.log('ARQUIVOS PUBLIC:',require('fs').readdirSync(path.join(__dirname,'public')));
 app.use(express.static(path.join(__dirname,'public')));
 app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
 app.use('/three',express.static(path.join(__dirname,'node_modules/three')));
