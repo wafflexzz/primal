@@ -1,1 +1,16 @@
-
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>PRIMAL</title><link rel="stylesheet" href="style.css">
+<canvas id="c"></canvas>
+<div id="menu" class="panel"><h1>PRIMAL</h1><small>MADMONKEY</small>
+<input id="name" maxlength="14" placeholder="Seu nome">
+<button id="quick">Jogar</button><button id="create">Criar sala</button>
+<div class="row"><input id="code" maxlength="4" placeholder="Código"><button id="join">Entrar em sala</button></div>
+<details><summary>Personalizar</summary>Cor <input type="color" id="color" value="#ffffff"> Chapéu <select id="hat"><option>nenhum<option>cone<option>cartola<option>lanterna</select> <label><input type="checkbox" id="pack">Mochila</label></details>
+<details><summary>Configurações</summary>Volume <input type="range" id="vol" max="1" step=".1" value=".6"> Sensibilidade <input type="range" id="sens" min=".5" max="2" step=".1" value="1"> <label><input type="checkbox" id="shadow">Sombras</label></details>
+<details><summary>Créditos</summary>Jogo: MADMONKEY. Rigged and animated with Marrow by bxzex (marrowrig.com).</details>
+<p id="status">Carregando personagem…</p></div>
+<div id="lobby" class="panel" hidden><h2 id="roomcode"></h2><ul id="list"></ul><button id="start">Iniciar partida</button><button class="leave">Sair da sala</button></div>
+<div id="hud" hidden><div id="goals"></div><div id="names"></div><div id="toast"></div><button id="pause">Pausa</button><button id="use">Interagir</button></div>
+<div id="paused" class="panel" hidden><h2>Pausa</h2><p>A partida continua para os outros.</p><button id="resume">Voltar ao jogo</button><button class="leave">Sair da sala</button></div>
+<div id="rotate">Gire o celular para a horizontal.</div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script src="/socket.io/socket.io.js"></script><script src="map.js"></script><script type="module" src="game.js"></script></html>
