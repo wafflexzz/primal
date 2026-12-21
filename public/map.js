@@ -1,12 +1,15 @@
 (()=>{
-const walls=[[0,-12,36,.5],[0,12,36,.5],[-18,0,.5,24],[18,0,.5,24]];
-for(const z of[-3,3])for(const[a,b]of[[-18,-13.2],[-10.8,-1.2],[1.2,10.8],[13.2,18]])walls.push([(a+b)/2,z,b-a,.4]);
-for(const x of[-6,6])for(const z of[-7.5,7.5])walls.push([x,z,.4,9]);
-globalThis.MAP={walls:walls.map(w=>[...w,3.2]),
-crates:[[-15,10,1.5,1.5,1],[0,8,4,1,1],[11,7,1,1,1.6],[13,7,1,1,.8],[-15,-8,2,1,2],[15,-9,1.5,1.5,1.2]],
-doors:[[-12,3],[0,3],[12,3],[-12,-3],[0,-3,'power'],[12,-3,'card']],
-items:[['card','card',-16,-10],['f1','fuse',3,10],['f2','fuse',16,10],['f3','fuse',16,-5],['gen','gen',-8,-10],
-['l1','log',-8,10],['l2','log',-4,5],['l3','log',8,-10],['h1','locker',-17,6],['h2','locker',5,11],['h3','locker',17,6],['h4','locker',-17,-5]],
-nodes:[[-12,7],[0,6],[12,9],[-12,0],[0,0],[12,0],[-12,-7],[0,-8],[12,-7]],
-links:[[0,3],[1,4],[2,5],[3,4],[4,5],[3,6],[4,7],[5,8]]};
+const walls=[[0,-21,60,.5],[0,21,60,.5],[-30,0,.5,42],[30,0,.5,42]],doors=[],crates=[],nodes=[],links=[],CX=[-24,-12,0,12,24];
+for(const z of[-11,-7,7,11]){let a=-30;for(const cx of CX){walls.push([(a+cx-1.2)/2,z,cx-1.2-a,.4]);a=cx+1.2;
+ doors.push([cx,z,cx===0&&z===-11?'power':cx===24&&Math.abs(z)===11?'card':0]);}walls.push([(a+30)/2,z,30-a,.4]);}
+// divisórias; "open" cria passagens secretas entre salas vizinhas
+for(const[zc,len,open]of[[-16,10,[]],[0,14,[-18,-6,18]],[16,10,[-6]]])for(const x of[-18,-6,6,18])
+ if(open.includes(x))for(const s of[-1,1])walls.push([x,zc+s*(len/4+.6),.4,len/2-1.2]);else walls.push([x,zc,.4,len]);
+const types=[['security','lab','elevator','lab','storage'],['archive','experiment','servers','experiment','machines'],['reception','lab','machines','archive','experiment']];
+const size={security:[2,1.2,1],lab:[2.4,1,1],storage:[1.5,1.5,1.2],archive:[2.6,.7,2.2],experiment:[1.4,1.4,2.4],servers:[1,2,2.4],machines:[2,2,1.6],reception:[2,1,1]};
+[-16,0,16].forEach((zc,r)=>CX.forEach((cx,c)=>{const t=types[r][c];if(t!=='elevator')for(const dx of[-3.5,3.5])for(const dz of[-2.4,2.4])crates.push([cx+dx,zc+dz,...size[t],t]);}));
+CX.forEach((cx,c)=>{for(const z of[-16,-9,0,9,16])nodes.push([cx,z]);const i=c*5;for(let k=0;k<4;k++)links.push([i+k,i+k+1]);if(c<4)links.push([i+1,i+6],[i+3,i+8]);});
+globalThis.MAP={walls:walls.map(w=>[...w,3.2]),crates,doors,nodes,links,
+items:[['card','card',-22,-16],['f1','fuse',-12,-18],['f2','fuse',1,18],['f3','fuse',24,-17],['gen','gen',27,0],
+['l1','log',-24,1],['l2','log',13,16],['l3','log',24,17],['h1','locker',-29,-16],['h2','locker',-29,16],['h3','locker',-17,3],['h4','locker',7,-4],['h5','locker',29,-4],['h6','locker',17,19]]};
 })();
