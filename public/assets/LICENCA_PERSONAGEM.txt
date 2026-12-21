@@ -1,0 +1,22 @@
+Thanks for supporting us
+=======================
+
+Marrow is free, and we want to keep it that way. If this file helps you,
+please give bxzex credit wherever you use it. Copy this line:
+
+    Rigged and animated with Marrow by bxzex (marrowrig.com)
+
+In this download
+    5c7dc9d3-6aa0-4d26-a311-f09fe2a44956-idle-3.glb
+
+Character: 5c7dc9d3-6aa0-4d26-a311-f09fe2a44956
+Format: binary glTF (.glb), 30 fps. Opens in Blender, Unity, Unreal, Godot and three.js.
+
+Usage
+    Free for personal and commercial projects: games, films, renders, ads, posts.
+    Please don’t sell or share the animations or ready-made characters
+    on their own as an asset pack.
+
+Made by bxzex
+    https://marrowrig.com
+    https://bxzex.com
